@@ -1,0 +1,34 @@
+# Small ViT baseline: validation results
+
+The proposed Small ViT was trained from scratch for five epochs on both SAR channels. The selected epoch 5 checkpoint was re-evaluated on the same validation split on 27 November 2026; the re-evaluation matched the original run. This is a validation result, not an untouched test-set result. The exact team architecture still needs confirmation.
+
+| Metric | Value |
+| --- | ---: |
+| Accuracy | 58.01% (297 / 512) |
+| Macro F1 | 0.5031 |
+| Multiclass log loss | 0.8738 |
+
+Confusion matrix, rows actual and columns predicted:
+
+| Actual | Oil | No_oil | Lookalike |
+| --- | ---: | ---: | ---: |
+| Oil | 183 | 10 | 45 |
+| No_oil | 85 | 19 | 33 |
+| Lookalike | 39 | 3 | 95 |
+
+Derived from the matrix: oil recall is 76.89% (183/238), oil precision 59.61% (183/307), and no-oil recall 13.87% (19/137). These are per-class validation figures, not test results.
+
+## Run settings
+
+- Training / validation: 2,058 / 512 images from the shared manifest.
+- Input: VV and VH, 256 × 256; fixed normalization; no noise filter.
+- ViT: 32-pixel patches, embedding 192, six layers, three heads, MLP 768, dropout 0.1.
+- Cross entropy, AdamW, learning rate 0.0003, weight decay 0.01, batch size 8, seed 2210.
+- Selected by lowest validation log loss. Epoch 4 had 61.33% accuracy, but its checkpoint was overwritten and its log loss was higher.
+- Original job 325069 used an NVIDIA RTX 5000 Ada GPU, Python 3.11.4, PyTorch 2.6.0+cu124 and CUDA 12.4.
+
+The original model and validation metrics were independently rechecked against the saved checkpoint on 27 November. The evaluation script was subsequently changed to normalize float32 softmax outputs in float64, removing a rounding warning; the reported metrics did not materially change. The checkpoint and raw images are not in this public repository. The last known HPC copy could not be checked on 5 December because SSH reset before login. `validation.json` records the previously checked checkpoint and manifest hashes for later verification.
+
+## Remaining
+
+The checkpoint must be made accessible to the team and verified again. Class-imbalance experiments, real-image attention analysis, final test-set evaluation and integration/comparison are not completed by these baseline scores. Do not infer their outcomes from this validation result.

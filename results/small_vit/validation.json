@@ -1,0 +1,17 @@
+{
+  "model": "proposed Small ViT, trained from scratch",
+  "split": "validation",
+  "training_job": 325069,
+  "selected_epoch": 5,
+  "selection": "lowest validation log loss",
+  "manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4",
+  "checkpoint_sha256": "c9bb39552c6146b3c7f0b7e15059ab8ec8c5ee4cec5b206c9a522f949d531c46",
+  "n": 512,
+  "correct": 297,
+  "accuracy": 0.580078125,
+  "macro_f1": 0.5031049766132972,
+  "log_loss": 0.873828048959719,
+  "class_order": ["Oil", "No_oil", "Lookalike"],
+  "confusion_matrix_rows_actual_columns_predicted": [[183, 10, 45], [85, 19, 33], [39, 3, 95]],
+  "provenance": "Original HPC result and independent checkpoint re-evaluation recorded on 2026-11-27; not freshly re-evaluated on 2026-12-05."
+}

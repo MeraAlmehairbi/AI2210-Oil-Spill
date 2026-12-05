@@ -27,6 +27,8 @@ Derived from the matrix: oil recall is 76.89% (183/238), oil precision 59.61% (1
 - Selected by lowest validation log loss. Epoch 4 had 61.33% accuracy, but its checkpoint was overwritten and its log loss was higher.
 - Original job 325069 used an NVIDIA RTX 5000 Ada GPU, Python 3.11.4, PyTorch 2.6.0+cu124 and CUDA 12.4.
 
+`validation_history.csv` transcribes the five epoch validation accuracies and log losses as rounded in the 27 November run record. The full-precision history and complete training-loss curve were not recovered for this handoff.
+
 The original model and validation metrics were independently rechecked against the saved checkpoint on 27 November. The evaluation script was subsequently changed to normalize float32 softmax outputs in float64, removing a rounding warning; the reported metrics did not materially change. The checkpoint and raw images are not in this public repository. The last known HPC copy could not be checked on 5 December because SSH reset before login. `validation.json` records the previously checked checkpoint and manifest hashes for later verification.
 
 ## Remaining

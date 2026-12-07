@@ -1,0 +1,1 @@
+ttp://127.0.0.1:18748/small_vit.md returned application/octet-stream (3783 bytes). This is binary content; download it with bash (curl -L -o <file> 'http://127.0.0.1:18748/small_vit.md') and process it with a suitable tool.

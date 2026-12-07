@@ -18,7 +18,7 @@ Files prepared or edited with this assistance:
 - src/vit_imbalance.py, src/vit_attention.py, src/visualize_vit_attention.py
 - tests/test_small_vit.py
 - experiments/small_vit.md, experiments/imbalance/README.md, experiments/attention/README.md
-- results/small_vit/README.md, results/small_vit/validation.json, results/small_vit/validation_history.csv
+- results/small_vit/README.md, results/small_vit/validation.json, results/small_vit/validation_history.csv, results/small_vit/hpc-validation-run-325069.md, results/small_vit/baseline-history.svg
 - This README and the draft pull request description
 
 The available records do not establish all of Alaa's personal design decisions or whether other tools or people contributed. Alaa must verify the disclosure, read, run, and understand the work before submission. This section does not cover teammates' work; the team should add any other disclosures required by the course.

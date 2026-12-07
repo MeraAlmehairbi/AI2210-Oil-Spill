@@ -1,0 +1,1 @@
+ttp://127.0.0.1:18748/small_vit_confusion_matrix.png.b64 returned application/octet-stream (33180 bytes). This is binary content; download it with bash (curl -L -o <file> 'http://127.0.0.1:18748/small_vit_confusion_matrix.png.b64') and process it with a suitable tool.

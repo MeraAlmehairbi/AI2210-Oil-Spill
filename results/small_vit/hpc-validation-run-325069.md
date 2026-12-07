@@ -24,6 +24,8 @@ Only 19 of 137 No_oil images were correctly identified. Attention rollout is a d
 
 ## Original training history
 
+![Training loss, validation log loss, accuracy and macro F1 by epoch](baseline-history.svg)
+
 These full-precision values are from the recovered original `history.json`. Validation log loss is used for model selection. The epoch 4 validation accuracy is higher, but its checkpoint was not retained; do not attribute that result to the selected epoch 5 checkpoint.
 
 | Epoch | Training loss | Validation log loss | Validation accuracy | Validation macro F1 |

@@ -10,13 +10,13 @@ Training, validation, and reproducibility instructions are in [the Small ViT gui
 
 ## AI use — Alaa's Small ViT contribution
 
-Alaa used HeyClicky AI agents built on OpenAI Codex to prepare the Small ViT implementation, training and evaluation code, class-imbalance and attention tools, synthetic tests, result summaries, guides, and pull request text. The reported baseline measurements come from an actual HPC run and an independent checkpoint re-evaluation, not AI-generated estimates. Synthetic checks do not measure performance on real images.
+Alaa used HeyClicky AI agents built on OpenAI Codex to prepare the Small ViT implementation, training and evaluation code, class-imbalance, attention, and validation-comparison tools, synthetic tests, result summaries, guides, and pull request text. The reported baseline measurements come from an actual HPC run and an independent checkpoint re-evaluation, not AI-generated estimates. Synthetic checks do not measure performance on real images.
 
 Files prepared or edited with this assistance:
 
 - src/models/vit.py, src/train_small_vit.py, src/evaluate_small_vit.py
-- src/vit_imbalance.py, src/vit_attention.py, src/visualize_vit_attention.py
-- tests/test_small_vit.py
+- src/vit_imbalance.py, src/vit_attention.py, src/visualize_vit_attention.py, src/compare_vit_runs.py
+- tests/test_small_vit.py, tests/test_compare_vit_runs.py
 - experiments/small_vit.md, experiments/imbalance/README.md, experiments/attention/README.md
 - results/small_vit/README.md, results/small_vit/validation.json, results/small_vit/validation_history.csv, results/small_vit/hpc-validation-run-325069.md, results/small_vit/baseline-history.svg, results/small_vit/recheck-2026-12-07.json, results/small_vit/attention-0.png, results/small_vit/attention-238.png, results/small_vit/attention-375.png, results/small_vit/missed-oil.png, results/small_vit/false-oil-alarm.png, results/small_vit/attention-error-cases.json
 - This README and the draft pull request description

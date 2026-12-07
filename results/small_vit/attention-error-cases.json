@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "c9bb39552c6146b3c7f0b7e15059ab8ec8c5ee4cec5b206c9a522f949d531c46",
+  "manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4",
+  "selection": "first validation example in manifest order for each error category",
+  "cases": {
+    "missed-oil": {
+      "validation_index": 2,
+      "image": "extracted/Oil/01337.tif",
+      "actual": "Oil",
+      "predicted": "Lookalike"
+    },
+    "false-oil-alarm": {
+      "validation_index": 239,
+      "image": "extracted/No_oil/00656.tif",
+      "actual": "No_oil",
+      "predicted": "Oil"
+    }
+  }
+}

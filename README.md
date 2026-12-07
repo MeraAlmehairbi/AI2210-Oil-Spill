@@ -1,0 +1,24 @@
+# AI2210 oil-spill project — Small ViT branch
+
+This branch contains Alaa's Small Vision Transformer contribution for the team project. It is a draft for team review, not a complete project submission. The shared code and data pipeline are from the team repository.
+
+## Small ViT work
+
+The model classifies Oil, No_oil, and Lookalike using the VV and VH SAR channels. The recorded scratch-trained baseline selected at epoch 5 achieved **58.01% accuracy and 0.5031 macro F1 on validation**, not on the held-out test set. See [the Small ViT results](results/small_vit/README.md) for provenance, the confusion matrix, and limitations.
+
+Training, validation, and reproducibility instructions are in [the Small ViT guide](experiments/small_vit.md). Class-weighted, balanced-sampling, and reduced-oil experiments are described in [the imbalance guide](experiments/imbalance/README.md); attention rollout is described in [the attention guide](experiments/attention/README.md). Implemented options are not evidence of completed experiments. The project manifest contains training and validation rows, not a verified held-out test set.
+
+## AI use — Alaa's Small ViT contribution
+
+Alaa used HeyClicky AI agents built on OpenAI Codex to prepare the Small ViT implementation, training and evaluation code, class-imbalance and attention tools, synthetic tests, result summaries, guides, and pull request text. The reported baseline measurements come from an actual HPC run and an independent checkpoint re-evaluation, not AI-generated estimates. Synthetic checks do not measure performance on real images.
+
+Files prepared or edited with this assistance:
+
+- src/models/vit.py, src/train_small_vit.py, src/evaluate_small_vit.py
+- src/vit_imbalance.py, src/vit_attention.py, src/visualize_vit_attention.py
+- tests/test_small_vit.py
+- experiments/small_vit.md, experiments/imbalance/README.md, experiments/attention/README.md
+- results/small_vit/README.md, results/small_vit/validation.json, results/small_vit/validation_history.csv
+- This README and the draft pull request description
+
+The available records do not establish all of Alaa's personal design decisions or whether other tools or people contributed. Alaa must verify the disclosure, read, run, and understand the work before submission. This section does not cover teammates' work; the team should add any other disclosures required by the course.

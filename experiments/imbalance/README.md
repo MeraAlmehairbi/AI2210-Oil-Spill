@@ -1,6 +1,6 @@
 # Small ViT class-imbalance experiments
 
-These experiment options are implemented, but **no new experiment has been run**. Keep the validation manifest unchanged, use the same seed and settings across comparisons, and keep the official test set untouched until final evaluation.
+As of 7 December 2026, HPC array 355455 has started the full-data standard run; the other five runs are queued. **No completed new experiment results are reported here yet.** Keep the validation manifest unchanged, use the same seed and settings across comparisons, and keep the official test set untouched until final evaluation.
 
 - `--imbalance standard`: original training distribution and ordinary cross entropy.
 - `--imbalance weighted`: inverse training-class-frequency weighted cross entropy.

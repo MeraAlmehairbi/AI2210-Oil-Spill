@@ -1,5 +1,7 @@
 # Small ViT baseline: validation results
 
+For the team-formatted model summary, findings and figures, see [small_vit.md](small_vit.md).
+
 The proposed Small ViT was trained from scratch for five epochs on both SAR channels. The selected epoch 5 checkpoint was re-evaluated on the same validation split on 27 November 2026; the re-evaluation matched the original run. This is a validation result, not an untouched test-set result. The exact team architecture still needs confirmation.
 
 | Metric | Value |
@@ -35,4 +37,4 @@ The original model and validation metrics were independently rechecked against t
 
 Three real validation attention-rollout overlays are available: [Oil correctly classified](attention-0.png), [No_oil classified as Lookalike](attention-238.png), and [Lookalike correctly classified](attention-375.png). Additional targeted error examples are [a missed oil image](missed-oil.png) and [a false oil alarm](false-oil-alarm.png); their manifest indices and selection method are in [the case record](attention-error-cases.json). These are selected examples, not a representative sample or a causal explanation.
 
-As of 7 December, HPC array 355455 is running or queued for six full and reduced-oil training variants; no outcomes have been recorded here yet. The checkpoint still needs a team-accessible handoff. Compare completed runs on validation, then identify the official held-out test set and evaluate the chosen model once. Integration and a controlled comparison remain. Do not infer experiment outcomes from the baseline.
+At the last successful check on 7 December at 12:14 UAE time, two HPC array 355455 variants were running and four were queued. A subsequent check could not reach HPC, so current status and outcomes are unknown. The checkpoint still needs a team-accessible handoff. Compare completed runs on validation, then identify the official held-out test set and evaluate the chosen model once. Integration and a controlled comparison remain. Do not infer experiment outcomes from the baseline.

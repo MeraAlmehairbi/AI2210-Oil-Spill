@@ -1,0 +1,38 @@
+{
+  "checkpoint_sha256": "c9bb39552c6146b3c7f0b7e15059ab8ec8c5ee4cec5b206c9a522f949d531c46",
+  "selected_epoch": 5,
+  "manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4",
+  "validation": {
+    "n": 512,
+    "correct": 297,
+    "accuracy": 0.580078125,
+    "macro_f1": 0.5031049766132972,
+    "macro_precision": 0.5796580510628684,
+    "macro_recall": 0.533674783782126,
+    "oil_precision": 0.5960912052117264,
+    "oil_recall": 0.7689075630252101,
+    "log_loss": 0.8738280489597188,
+    "class_order": [
+      "Oil",
+      "No_oil",
+      "Lookalike"
+    ],
+    "confusion_matrix_rows_actual_columns_predicted": [
+      [
+        183,
+        10,
+        45
+      ],
+      [
+        85,
+        19,
+        33
+      ],
+      [
+        39,
+        3,
+        95
+      ]
+    ]
+  }
+}

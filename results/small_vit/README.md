@@ -27,10 +27,12 @@ Derived from the matrix: oil recall is 76.89% (183/238), oil precision 59.61% (1
 - Selected by lowest validation log loss. Epoch 4 had 61.33% accuracy, but its checkpoint was overwritten and its log loss was higher.
 - Original job 325069 used an NVIDIA RTX 5000 Ada GPU, Python 3.11.4, PyTorch 2.6.0+cu124 and CUDA 12.4.
 
-`validation_history.csv` transcribes the five epoch validation accuracies and log losses as rounded in the 27 November run record. The full-precision history and complete training-loss curve were not recovered for this handoff.
+`validation_history.csv` transcribes the five epoch validation accuracies and log losses as rounded in the 27 November run record. The full-precision history has since been recovered: see [the 325069 results summary](hpc-validation-run-325069.md) and [training curves](baseline-history.svg).
 
-The original model and validation metrics were independently rechecked against the saved checkpoint on 27 November. The evaluation script was subsequently changed to normalize float32 softmax outputs in float64, removing a rounding warning; the reported metrics did not materially change. The checkpoint and raw images are not in this public repository. The last known HPC copy could not be checked on 5 December because SSH reset before login. `validation.json` records the previously checked checkpoint and manifest hashes for later verification.
+The original model and validation metrics were independently rechecked against the saved checkpoint on 27 November. The evaluation script was subsequently changed to normalize float32 softmax outputs in float64, removing a rounding warning; the reported metrics did not materially change. The checkpoint and raw images are not in this public repository. On 7 December the HPC checkpoint was recovered and re-evaluated in job 355454: [the recheck](recheck-2026-12-07.json) reproduced 297/512 and the same confusion matrix. `validation.json` records the previously checked checkpoint and manifest hashes for later verification.
 
 ## Remaining
 
-The checkpoint must be made accessible to the team and verified again. Class-imbalance experiments, real-image attention analysis, final test-set evaluation and integration/comparison are not completed by these baseline scores. Do not infer their outcomes from this validation result.
+Three real validation attention-rollout overlays are available: [Oil correctly classified](attention-0.png), [No_oil classified as Lookalike](attention-238.png), and [Lookalike correctly classified](attention-375.png). These are selected examples, not a representative sample or a causal explanation.
+
+As of 7 December, HPC array 355455 is running or queued for six full and reduced-oil training variants; no outcomes have been recorded here yet. The checkpoint still needs a team-accessible handoff. Compare completed runs on validation, then identify the official held-out test set and evaluate the chosen model once. Integration and a controlled comparison remain. Do not infer experiment outcomes from the baseline.

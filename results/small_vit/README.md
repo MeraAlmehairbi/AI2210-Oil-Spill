@@ -33,6 +33,6 @@ The original model and validation metrics were independently rechecked against t
 
 ## Remaining
 
-Three real validation attention-rollout overlays are available: [Oil correctly classified](attention-0.png), [No_oil classified as Lookalike](attention-238.png), and [Lookalike correctly classified](attention-375.png). These are selected examples, not a representative sample or a causal explanation.
+Three real validation attention-rollout overlays are available: [Oil correctly classified](attention-0.png), [No_oil classified as Lookalike](attention-238.png), and [Lookalike correctly classified](attention-375.png). Additional targeted error examples are [a missed oil image](missed-oil.png) and [a false oil alarm](false-oil-alarm.png); their manifest indices and selection method are in [the case record](attention-error-cases.json). These are selected examples, not a representative sample or a causal explanation.
 
 As of 7 December, HPC array 355455 is running or queued for six full and reduced-oil training variants; no outcomes have been recorded here yet. The checkpoint still needs a team-accessible handoff. Compare completed runs on validation, then identify the official held-out test set and evaluate the chosen model once. Integration and a controlled comparison remain. Do not infer experiment outcomes from the baseline.

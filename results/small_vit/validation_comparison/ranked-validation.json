@@ -1,0 +1,220 @@
+{
+  "manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4",
+  "metric": "validation macro F1",
+  "selection": "each run: lowest validation log loss; between selected checkpoints: highest validation macro F1; ties: lower log loss, then name",
+  "complete": true,
+  "winner": "balanced",
+  "ranked": [
+    {
+      "run": "balanced",
+      "selected_epoch": 5,
+      "accuracy": 0.615234375,
+      "macro_f1": 0.5915590704525063,
+      "oil_recall": 0.7226890756302521,
+      "false_oil_alarms": 105,
+      "false_oil_alarm_rate": 0.38321167883211676,
+      "lookalike_false_oil": 30,
+      "no_oil_recall": 0.38686131386861317,
+      "validation_log_loss": 0.8731422425168217,
+      "checkpoint_sha256": "21ee765de65f9f1d4a03f4519c30450e730e4779c890eef440789d6c8e56dfc5",
+      "confusion_matrix": [
+        [
+          172,
+          25,
+          41
+        ],
+        [
+          75,
+          53,
+          9
+        ],
+        [
+          30,
+          17,
+          90
+        ]
+      ]
+    },
+    {
+      "run": "rare-balanced",
+      "selected_epoch": 5,
+      "accuracy": 0.615234375,
+      "macro_f1": 0.5793916540975365,
+      "oil_recall": 0.7352941176470589,
+      "false_oil_alarms": 107,
+      "false_oil_alarm_rate": 0.3905109489051095,
+      "lookalike_false_oil": 31,
+      "no_oil_recall": 0.30656934306569344,
+      "validation_log_loss": 0.891542487278022,
+      "checkpoint_sha256": "a570cdbf9735d9060db8971d0ee96aa9e22a3aee08637772b03a69b7a2a8e195",
+      "confusion_matrix": [
+        [
+          175,
+          17,
+          46
+        ],
+        [
+          76,
+          42,
+          19
+        ],
+        [
+          31,
+          8,
+          98
+        ]
+      ]
+    },
+    {
+      "run": "weighted",
+      "selected_epoch": 4,
+      "accuracy": 0.62109375,
+      "macro_f1": 0.5631072773428515,
+      "oil_recall": 0.8949579831932774,
+      "false_oil_alarms": 154,
+      "false_oil_alarm_rate": 0.5620437956204379,
+      "lookalike_false_oil": 61,
+      "no_oil_recall": 0.27007299270072993,
+      "validation_log_loss": 0.880271624834053,
+      "checkpoint_sha256": "331604233ec97fbfafa7806e23e8558c20bf305e5bf934cb5bb8b0489b959d08",
+      "confusion_matrix": [
+        [
+          213,
+          11,
+          14
+        ],
+        [
+          93,
+          37,
+          7
+        ],
+        [
+          61,
+          8,
+          68
+        ]
+      ]
+    },
+    {
+      "run": "rare-standard",
+      "selected_epoch": 4,
+      "accuracy": 0.546875,
+      "macro_f1": 0.5475271845369891,
+      "oil_recall": 0.4327731092436975,
+      "false_oil_alarms": 57,
+      "false_oil_alarm_rate": 0.20802919708029197,
+      "lookalike_false_oil": 11,
+      "no_oil_recall": 0.5182481751824818,
+      "validation_log_loss": 0.9987361263188125,
+      "checkpoint_sha256": "a5816961c39c64b2b4e45bf9576ae1e25ff064d057f2ebb03644b9fb33b4b1f7",
+      "confusion_matrix": [
+        [
+          103,
+          75,
+          60
+        ],
+        [
+          46,
+          71,
+          20
+        ],
+        [
+          11,
+          20,
+          106
+        ]
+      ]
+    },
+    {
+      "run": "rare-weighted",
+      "selected_epoch": 4,
+      "accuracy": 0.6015625,
+      "macro_f1": 0.5367368693091676,
+      "oil_recall": 0.7983193277310925,
+      "false_oil_alarms": 139,
+      "false_oil_alarm_rate": 0.5072992700729927,
+      "lookalike_false_oil": 44,
+      "no_oil_recall": 0.18248175182481752,
+      "validation_log_loss": 0.8837758539273322,
+      "checkpoint_sha256": "ee6ce9f528cae15d8e0478eeb8e9c64d60543350b44e26476543f745eb2f5fec",
+      "confusion_matrix": [
+        [
+          190,
+          3,
+          45
+        ],
+        [
+          95,
+          25,
+          17
+        ],
+        [
+          44,
+          0,
+          93
+        ]
+      ]
+    },
+    {
+      "run": "standard",
+      "selected_epoch": 5,
+      "accuracy": 0.580078125,
+      "macro_f1": 0.5031049766132972,
+      "oil_recall": 0.7689075630252101,
+      "false_oil_alarms": 124,
+      "false_oil_alarm_rate": 0.45255474452554745,
+      "lookalike_false_oil": 39,
+      "no_oil_recall": 0.1386861313868613,
+      "validation_log_loss": 0.8738280489597188,
+      "checkpoint_sha256": "601c2a61e42731249a9e4c36ed060c7a09870cebf45d0ad6e84d4821c0a6d06d",
+      "confusion_matrix": [
+        [
+          183,
+          10,
+          45
+        ],
+        [
+          85,
+          19,
+          33
+        ],
+        [
+          39,
+          3,
+          95
+        ]
+      ]
+    },
+    {
+      "run": "historical-baseline",
+      "selected_epoch": 5,
+      "accuracy": 0.580078125,
+      "macro_f1": 0.5031049766132972,
+      "oil_recall": 0.7689075630252101,
+      "false_oil_alarms": 124,
+      "false_oil_alarm_rate": 0.45255474452554745,
+      "lookalike_false_oil": 39,
+      "no_oil_recall": 0.1386861313868613,
+      "validation_log_loss": 0.873828048959719,
+      "checkpoint_sha256": "c9bb39552c6146b3c7f0b7e15059ab8ec8c5ee4cec5b206c9a522f949d531c46",
+      "confusion_matrix": [
+        [
+          183,
+          10,
+          45
+        ],
+        [
+          85,
+          19,
+          33
+        ],
+        [
+          39,
+          3,
+          95
+        ]
+      ]
+    }
+  ],
+  "not_verified": {}
+}

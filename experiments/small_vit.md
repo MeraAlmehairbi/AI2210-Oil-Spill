@@ -17,4 +17,4 @@ The run saves `best.pt`, `final.pt`, `history.json` and `results.json` in that d
 python src/evaluate_small_vit.py --checkpoint PATH_TO_TRUSTED_BEST_PT --output PATH_TO_EVALUATION_JSON
 ```
 
-Test without the dataset using `python -m pytest tests/test_small_vit.py`. See `experiments/imbalance/README.md` and `experiments/attention/README.md` for the separate analyses. The only measured run currently documented is the historical baseline in `results/small_vit/`; the data and checkpoint are not included in this repository.
+Test without the dataset using `python -m pytest tests/test_small_vit.py`. See `experiments/imbalance/README.md` and `experiments/attention/README.md` for the separate analyses. See the [historical baseline](../results/small_vit/README.md) and [verified six-run comparison](../results/small_vit/validation_comparison/README.md). Raw data and checkpoints are not included.

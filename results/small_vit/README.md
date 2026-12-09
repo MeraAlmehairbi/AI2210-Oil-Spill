@@ -33,8 +33,8 @@ Derived from the matrix: oil recall is 76.89% (183/238), oil precision 59.61% (1
 
 The original model and validation metrics were independently rechecked against the saved checkpoint on 27 November. The evaluation script was subsequently changed to normalize float32 softmax outputs in float64, removing a rounding warning; the reported metrics did not materially change. The checkpoint and raw images are not in this public repository. On 7 December the HPC checkpoint was recovered and re-evaluated in job 355454: [the recheck](recheck-2026-12-07.json) reproduced 297/512 and the same confusion matrix. `validation.json` records the previously checked checkpoint and manifest hashes for later verification.
 
-## Remaining
+## Attention and follow-up
 
 Three real validation attention-rollout overlays are available: [Oil correctly classified](attention-0.png), [No_oil classified as Lookalike](attention-238.png), and [Lookalike correctly classified](attention-375.png). Additional targeted error examples are [a missed oil image](missed-oil.png) and [a false oil alarm](false-oil-alarm.png); their manifest indices and selection method are in [the case record](attention-error-cases.json). These are selected examples, not a representative sample or a causal explanation.
 
-At the last successful check on 7 December at 12:14 UAE time, two HPC array 355455 variants were running and four were queued. A subsequent check could not reach HPC, so current status and outcomes are unknown. The checkpoint still needs a team-accessible handoff. Compare completed runs on validation, then identify the official held-out test set and evaluate the chosen model once. Integration and a controlled comparison remain. Do not infer experiment outcomes from the baseline.
+The [verified class-imbalance comparison](validation_comparison/README.md) includes all six completed runs. Full-data balanced sampling ranked first on validation macro F1. Use the team’s agreed independent test set for final cross-model comparison; no held-out score appears here.

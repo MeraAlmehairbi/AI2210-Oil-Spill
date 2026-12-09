@@ -23,4 +23,6 @@ Files prepared or edited with this assistance:
 
 For the six-run handoff, OpenAI’s assistant recovered the cluster output, ran the existing comparator, verified the checkpoint hashes and settings, and drafted the validation comparison and documentation updates. `results/small_vit/validation_comparison/` keeps the generated comparison and original machine-produced run records. The measurements are from the actual experiments.
 
+OpenAI’s assistant also ran the existing plotter and case selector to generate the selected balanced checkpoint figures and one validation lookalike example, checked its provenance, and drafted the interpretation in the same results folder and attention guide.
+
 The available records do not establish all of Alaa's personal design decisions or whether other tools or people contributed. Alaa must verify the disclosure, read, run, and understand the work before submission; course guidance does not allow AI assistance during the oral exam. This section does not cover teammates' work; the team should add any other disclosures required by the course.

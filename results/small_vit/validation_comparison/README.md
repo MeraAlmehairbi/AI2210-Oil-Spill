@@ -11,3 +11,14 @@ The six planned runs in HPC array `355455` finished. We verified the selected ch
 Each run trained the same scratch model for five epochs with seed 2210. Within a run, the selected checkpoint was the epoch with lowest validation log loss; across runs, we ranked those checkpoints by validation macro F1. The historical baseline and the new standard run agree to the reported precision. These are single-seed results, not a reliability estimate or a matched test comparison with other models. The checkpoints and source images are not included in this public repository.
 
 Held-out status: the dataset authors publish a [separate 450-image benchmark](https://zenodo.org/records/13761290). The shared GitHub manifest contains train/validation rows only; the validation numbers above must never be presented as official test scores.
+
+## Selected model figures and error example
+
+- [Validation confusion matrix](balanced_figures/small_vit_confusion_matrix.png)
+- [Training loss and validation log loss](balanced_figures/small_vit_loss.png)
+- [Validation accuracy by epoch](balanced_figures/small_vit_accuracy.png)
+- [Lookalike predicted as Oil](balanced-lookalike-false-alarm.png), with [selection and checkpoint provenance](lookalike-false-alarm.json).
+
+The selected example is the first Lookalike predicted Oil in validation-manifest order (index 384). The strongest overlay patch lies along a narrow bright streak near the upper center, with some attention also near the bottom edge. The crop-level classification is wrong. The overlay highlights attention routed through tokens; it does not show that the streak caused the decision or establish a general error pattern. The selected balanced checkpoint misclassified 30 of 137 Lookalike examples as Oil.
+
+SAR imagery: Trujillo-Acatitla, Tuxpan-Vargas, Ovando-Vázquez and Monterrubio-Martínez, [Sentinel-1 SAR Oil Spill dataset, Part II](https://doi.org/10.5281/zenodo.8253899), CC BY 4.0. This figure resizes the VV image and adds a computed attention overlay.

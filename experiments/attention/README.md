@@ -9,3 +9,7 @@ On 7 December 2026, HPC job 355454 generated real validation-image rollout overl
 ## Lookalike false-alarm example
 
 The existing false-alarm image is No_oil → Oil, not Lookalike → Oil. To select the first Lookalike → Oil validation example in manifest order, run `python src/select_vit_lookalike_error.py --checkpoint PATH_TO_TRUSTED_BEST_PT --output PRIVATE_CASE_JSON --device cuda` where the original data and checkpoint are accessible. It checks the checkpoint's manifest hash and validation size, records the checkpoint and manifest hashes, and reports the validation index. Use that index with `visualize_vit_attention.py` to create the overlay. If no such case is found it raises an error rather than inventing one. Selection and overlay for this example have not yet been run; synthetic tests are not real-image evidence.
+
+## Selected balanced checkpoint
+
+Validation case 384 is a [Lookalike predicted as Oil](../../results/small_vit/validation_comparison/balanced-lookalike-false-alarm.png), separate from the original `No_oil → Oil` baseline case. Read the [interpretation and provenance](../../results/small_vit/validation_comparison/README.md#selected-model-figures-and-error-example). No test images informed case selection.

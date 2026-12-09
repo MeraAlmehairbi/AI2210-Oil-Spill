@@ -16,8 +16,15 @@ class ComparisonTests(unittest.TestCase):
         self.baseline = self.root / 'baseline'
         self.runs = self.root / 'runs'
         self.settings = {'seed': 2210, 'epochs': 1, 'batch_size': 8, 'optimizer': 'AdamW',
-                         'learning_rate': 0.0003, 'weight_decay': 0.01, 'architecture': {},
-                         'preprocessing': {}, 'validation_n': 512, 'manifest_sha256': 'abc'}
+                         'learning_rate': 0.0003, 'weight_decay': 0.01, 'loss': 'cross_entropy',
+                         'architecture': {'image_size': 256, 'patch_size': 32, 'in_channels': 2,
+                                          'num_classes': 3, 'dim': 192, 'depth': 6, 'heads': 3,
+                                          'mlp_dim': 768, 'dropout': 0.0, 'pretrained': False},
+                         'preprocessing': {'channels': 'both', 'normalization': 'fixed',
+                                           'noise_filter': 'none', 'resize': 'index sampling'},
+                         'validation_n': 512, 'manifest_sha256': 'abc',
+                         'deterministic_algorithms': True,
+                         'selection': 'lowest validation log loss; ties keep earliest epoch'}
         self.make_run(self.baseline, self.settings, [[183,10,45],[85,19,33],[39,3,95]])
 
     def tearDown(self):
@@ -58,6 +65,36 @@ class ComparisonTests(unittest.TestCase):
         self.make_run(self.runs / 'standard', settings, [[183,10,45],[85,19,33],[39,3,95]])
         report = compare(self.baseline, self.runs)
         self.assertIn('common settings or manifest differ', report['not_verified']['standard'])
+
+    def test_missing_same_baseline_and_run_field_rejected(self):
+        baseline_path = self.baseline / 'results.json'
+        data = json.loads(baseline_path.read_text())
+        del data['settings']['seed']
+        baseline_path.write_text(json.dumps(data))
+        settings = dict(self.settings, oil_fraction=1.0, imbalance_strategy='standard')
+        del settings['seed']
+        self.make_run(self.runs / 'standard', settings, [[183,10,45],[85,19,33],[39,3,95]])
+        with self.assertRaisesRegex(ValueError, 'missing common setting: seed'):
+            compare(self.baseline, self.runs)
+
+    def test_missing_nested_and_null_settings_excluded(self):
+        settings = dict(self.settings, oil_fraction=1.0, imbalance_strategy='standard')
+        settings['architecture'] = dict(self.settings['architecture'])
+        del settings['architecture']['pretrained']
+        self.make_run(self.runs / 'standard', settings, [[183,10,45],[85,19,33],[39,3,95]])
+        settings2 = dict(self.settings, oil_fraction=1.0, imbalance_strategy='weighted', seed=None)
+        self.make_run(self.runs / 'weighted', settings2, [[183,10,45],[85,19,33],[39,3,95]])
+        report = compare(self.baseline, self.runs)
+        self.assertIn('architecture.pretrained', report['not_verified']['standard'])
+        self.assertIn('missing common setting: seed', report['not_verified']['weighted'])
+        self.assertIsNone(report['winner'])
+
+    def test_oil_recall_and_false_alarm_metrics(self):
+        row = compare(self.baseline, self.runs)['ranked'][0]
+        self.assertAlmostEqual(row['oil_recall'], 183/238)
+        self.assertEqual(row['false_oil_alarms'], 124)
+        self.assertEqual(row['lookalike_false_oil'], 39)
+        self.assertAlmostEqual(row['false_oil_alarm_rate'], 124/274)
 
     def test_bad_checkpoint_excluded(self):
         settings = dict(self.settings, oil_fraction=1.0, imbalance_strategy='standard')

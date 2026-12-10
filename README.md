@@ -6,7 +6,7 @@ This branch contains Alaa's Small Vision Transformer contribution for the team p
 
 The model classifies Oil, No_oil, and Lookalike using the VV and VH SAR channels. The recorded scratch-trained baseline selected at epoch 5 achieved **58.01% accuracy and 0.5031 macro F1 on validation**, not on the held-out test set. See [the Small ViT results](results/small_vit/README.md) for provenance, the confusion matrix, and limitations.
 
-Training, validation, and reproducibility instructions are in [the Small ViT guide](experiments/small_vit.md). Class-weighted, balanced-sampling, and reduced-oil experiments are described in [the imbalance guide](experiments/imbalance/README.md); attention rollout is described in [the attention guide](experiments/attention/README.md). Implemented options are not evidence of completed experiments. The project manifest contains training and validation rows, not a verified held-out test set.
+Training, validation, and reproducibility instructions are in [the Small ViT guide](experiments/small_vit.md). Class-weighted, balanced-sampling, and reduced-oil experiments are described in [the imbalance guide](experiments/imbalance/README.md); attention rollout is described in [the attention guide](experiments/attention/README.md). Implemented options are not evidence of completed experiments. The project manifest contains only training and validation rows. The frozen balanced variant was scored separately on the [dataset authors' held-out Part III benchmark](results/small_vit/official_test/).
 
 ## AI use — Alaa's Small ViT contribution
 
@@ -24,5 +24,7 @@ Files prepared or edited with this assistance:
 For the six-run handoff, OpenAI’s assistant recovered the cluster output, ran the existing comparator, verified the checkpoint hashes and settings, and drafted the validation comparison and documentation updates. `results/small_vit/validation_comparison/` keeps the generated comparison and original machine-produced run records. The measurements are from the actual experiments.
 
 OpenAI’s assistant also ran the existing plotter and case selector to generate the selected balanced checkpoint figures and one validation lookalike example, checked its provenance, and drafted the interpretation in the same results folder and attention guide.
+
+For the separate authors' holdout, OpenAI's assistant prepared and debugged the hash-pinned evaluator, checked the cluster result, and drafted the benchmark report.
 
 The available records do not establish all of Alaa's personal design decisions or whether other tools or people contributed. Alaa must verify the disclosure, read, run, and understand the work before submission; course guidance does not allow AI assistance during the oral exam. This section does not cover teammates' work; the team should add any other disclosures required by the course.

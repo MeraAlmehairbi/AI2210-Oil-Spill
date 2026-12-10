@@ -10,7 +10,7 @@ The six planned runs in HPC array `355455` finished. We verified the selected ch
 
 Each run trained the same scratch model for five epochs with seed 2210. Within a run, the selected checkpoint was the epoch with lowest validation log loss; across runs, we ranked those checkpoints by validation macro F1. The historical baseline and the new standard run agree to the reported precision. These are single-seed results, not a reliability estimate or a matched test comparison with other models. The checkpoints and source images are not included in this public repository.
 
-Held-out status: the dataset authors publish a [separate 450-image benchmark](https://zenodo.org/records/13761290). The shared GitHub manifest contains train/validation rows only; the validation numbers above must never be presented as official test scores.
+The frozen balanced checkpoint was evaluated separately on the [authors' 450-image held-out benchmark](../official_test/). The numbers above are from team validation, not that benchmark.
 
 ## Selected model figures and error example
 

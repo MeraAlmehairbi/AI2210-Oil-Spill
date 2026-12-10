@@ -99,6 +99,18 @@ for epoch in range(EPOCHS):
         flush=True
     )
 
+
+    # Save progress after each epoch
+    torch.save(
+        {
+            "epoch": epoch + 1,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+        },
+        RESULTS / "cnn_checkpoint.pth"
+    )
+    print(f"Checkpoint saved after epoch {epoch + 1}", flush=True)
+
 # Save trained CNN weights
 torch.save(
     model.state_dict(),

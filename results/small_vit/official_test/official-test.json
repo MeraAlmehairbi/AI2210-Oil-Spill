@@ -1,0 +1,53 @@
+{
+  "benchmark": {
+    "doi": "10.5281/zenodo.13761290",
+    "archive_md5": "5dce64cd7ff9d80189d13504bd3bcbf5",
+    "test_manifest_sha256": "b617756bdd2f8173e3076b2296b979d166d67c40d44ad6b3c28fc0d50973b2c0",
+    "class_counts": {
+      "Oil": 150,
+      "No_oil": 150,
+      "Lookalike": 150
+    },
+    "exact_file_overlap_with_train_or_validation": 0,
+    "scene_level_independence_verified": false
+  },
+  "model": {
+    "variant": "balanced",
+    "selected_epoch": 5,
+    "checkpoint_sha256": "21ee765de65f9f1d4a03f4519c30450e730e4779c890eef440789d6c8e56dfc5",
+    "train_validation_manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4"
+  },
+  "test": {
+    "n": 450,
+    "correct": 259,
+    "accuracy": 0.5755555555555556,
+    "macro_f1": 0.5707704395296038,
+    "macro_precision": 0.5952591188154569,
+    "macro_recall": 0.5755555555555555,
+    "oil_precision": 0.44366197183098594,
+    "oil_recall": 0.42,
+    "log_loss": 0.950870011166164,
+    "class_order": [
+      "Oil",
+      "No_oil",
+      "Lookalike"
+    ],
+    "confusion_matrix_rows_actual_columns_predicted": [
+      [
+        63,
+        6,
+        81
+      ],
+      [
+        65,
+        77,
+        8
+      ],
+      [
+        14,
+        17,
+        119
+      ]
+    ]
+  }
+}

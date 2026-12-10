@@ -1,0 +1,81 @@
+{
+  "selected_epoch": 4,
+  "checkpoint": "best.pt",
+  "checkpoint_sha256": "a5816961c39c64b2b4e45bf9576ae1e25ff064d057f2ebb03644b9fb33b4b1f7",
+  "settings": {
+    "seed": 2210,
+    "epochs": 5,
+    "batch_size": 8,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "loss": "cross_entropy",
+    "architecture": {
+      "image_size": 256,
+      "patch_size": 32,
+      "in_channels": 2,
+      "num_classes": 3,
+      "dim": 192,
+      "depth": 6,
+      "heads": 3,
+      "mlp_dim": 768,
+      "dropout": 0.1,
+      "pretrained": false
+    },
+    "preprocessing": {
+      "channels": "both",
+      "normalization": "fixed",
+      "noise_filter": "none",
+      "resize": "project index sampling to 256"
+    },
+    "train_n": 1336,
+    "validation_n": 512,
+    "manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4",
+    "imbalance_strategy": "standard",
+    "oil_fraction": 0.25,
+    "train_class_counts": {
+      "Oil": 240,
+      "No_oil": 548,
+      "Lookalike": 548
+    },
+    "python": "3.11.4",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "gpu": "NVIDIA RTX 5000 Ada Generation",
+    "deterministic_algorithms": true,
+    "selection": "lowest validation log loss; ties keep earliest epoch"
+  },
+  "validation": {
+    "n": 512,
+    "correct": 280,
+    "accuracy": 0.546875,
+    "macro_f1": 0.5475271845369892,
+    "macro_precision": 0.5471177721639245,
+    "macro_recall": 0.5749146373878019,
+    "oil_precision": 0.64375,
+    "oil_recall": 0.4327731092436975,
+    "log_loss": 0.9987361263188125,
+    "class_order": [
+      "Oil",
+      "No_oil",
+      "Lookalike"
+    ],
+    "confusion_matrix_rows_actual_columns_predicted": [
+      [
+        103,
+        75,
+        60
+      ],
+      [
+        46,
+        71,
+        20
+      ],
+      [
+        11,
+        20,
+        106
+      ]
+    ]
+  }
+}

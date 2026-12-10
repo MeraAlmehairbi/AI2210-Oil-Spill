@@ -1,0 +1,9 @@
+{
+  "checkpoint_sha256": "21ee765de65f9f1d4a03f4519c30450e730e4779c890eef440789d6c8e56dfc5",
+  "manifest_sha256": "5b885573754477fb4aae717afcb611c6b3944461c783522c890ddc04b3da2bf4",
+  "selection": "first Lookalike predicted Oil in validation manifest order",
+  "validation_index": 384,
+  "image": "extracted/Lookalike/00302.tif",
+  "actual": "Lookalike",
+  "predicted": "Oil"
+}

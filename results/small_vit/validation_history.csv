@@ -1,0 +1,6 @@
+epoch,validation_accuracy_percent,validation_log_loss
+1,26.95,1.1190
+2,52.34,1.0935
+3,56.05,0.9504
+4,61.33,0.9433
+5,58.01,0.8738
